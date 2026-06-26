@@ -16,7 +16,7 @@ namespace E_commerce.Infrastructure.Data.Configurations
             builder.Property(X => X.Name).IsRequired().HasMaxLength(50);
             builder.Property(X => X.PictureUrl).IsRequired().HasMaxLength(200);
             builder.Property(X => X.Description).IsRequired().HasMaxLength(500);
-            builder.Property(X => X.Price).HasColumnType("decimal(10,2");
+            builder.Property(X => X.Price).HasColumnType("decimal(10,2)") ;
         }
     }
 }

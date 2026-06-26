@@ -1,0 +1,48 @@
+﻿using E_commerce.Application.Common;
+using E_commerce.Application.Contracts;
+using E_commerce.Application.DTO_S.Products;
+using E_commerce.Application.Services;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace E_commerceAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ProductController(IProductServices productServices) : ApiBaseController
+    {
+        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts(CancellationToken ct)
+        {   
+            var Products = await productServices.GetAllProductAsync(); 
+           var Result = ToActionResult(Products);
+            return Result;
+
+        }
+
+        [HttpGet("Brands")]
+        public async Task<ActionResult<IReadOnlyList<BrandDto>>> GetAllBrands(CancellationToken ct)
+        {
+            var Brands = await productServices.GetAllBrandsAsync();
+            var Result = ToActionResult(Brands);
+            return Result;
+
+        }
+        [HttpGet("Types")]
+        public async Task<ActionResult<IReadOnlyList<TypeDto>>> GetAllTypes(CancellationToken ct)
+        {
+            var Types = await productServices.GetAllTypesAsync();
+            var Result = ToActionResult(Types);
+            return Result;
+
+        }
+        [HttpGet("{id}")]
+        public async Task<ActionResult<ProductDto>> GetProductById(int id , CancellationToken ct)
+        {
+            var Product = await productServices.GetProductByIdAsync(id);
+            var Result = ToActionResult(Product);
+            return Result;
+
+        }
+
+    }
+}
