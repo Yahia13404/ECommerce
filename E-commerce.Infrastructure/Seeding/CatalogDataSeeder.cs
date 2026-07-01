@@ -18,6 +18,11 @@ namespace E_commerce.Infrastructure.Seeding
         {
             try
             {
+                var pending = await dbContext.Database.GetPendingMigrationsAsync();
+                if (pending.Count() > 0)
+                {
+                    await dbContext.Database.MigrateAsync();
+                }
                 var SeedPath = Path.Combine(AppContext.BaseDirectory, "DataSeed");
                 await SeedIfEmptyAsync<ProductsBrand>(SeedPath, "brands.json", ct);
                 await SeedIfEmptyAsync<ProductsType>(SeedPath, "types.json", ct);

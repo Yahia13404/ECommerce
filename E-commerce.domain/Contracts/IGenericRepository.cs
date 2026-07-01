@@ -14,7 +14,10 @@ namespace E_commerce.domain.Contracts
 
         void Delete(TEntity entity);
 
-        Task<TEntity?> GeByIdAsync(TKey id , CancellationToken ct = default);
+        Task<TEntity?> GetByIdAsync(TKey id , CancellationToken ct = default);
         Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken ct = default);
+        Task<IReadOnlyList<TEntity>> GetAllWithSpecificationAsync(ISpecification<TEntity,TKey> specification  ,CancellationToken ct = default);
+        Task<TEntity?> GetByIdWithSpecificationsAsync(ISpecification<TEntity, TKey> specification , CancellationToken ct = default);
+
     }
 }

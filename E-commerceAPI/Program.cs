@@ -1,9 +1,11 @@
 
 using E_commerce.Application;
+using E_commerce.Application.Profiles;
 using E_commerce.Infrastructure;
 using E_commerce.Infrastructure.Data;
 using E_commerceAPI.Extensions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using System.Threading.Tasks;
 
 namespace E_commerceAPI
@@ -20,8 +22,10 @@ namespace E_commerceAPI
             builder.Services.AddInfraStructureServices(builder.Configuration);
             builder.Services.AddApplicationServices(); 
 
+
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
 
             var app = builder.Build();
             await app.MigrationAndSeedAsync(); 
@@ -30,7 +34,11 @@ namespace E_commerceAPI
             {
                 app.MapOpenApi();
             }
-
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath , "Files")) ,
+                RequestPath =  "/Files"
+            });
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
