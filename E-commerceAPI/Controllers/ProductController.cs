@@ -12,10 +12,11 @@ namespace E_commerceAPI.Controllers
     [ApiController]
     public class ProductController(IProductServices productServices) : ApiBaseController
     {
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
+        [HttpGet]
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
         {   
             var Products = await productServices.GetAllProductAsync(queryParams  ,  ct); 
-           var Result = ToActionResult(Products);
+           var Result = ToActionResult<PaginatedResult<ProductDto>> (Products);
             return Result;
 
         }

@@ -13,7 +13,7 @@ namespace E_commerce.Application.Specification
     {
         #region Criteria
         public Expression<Func<TEntity, bool>> Crieteria { get; private set; }
-        protected BaseSpecification(Expression<Func<TEntity, bool>> criteria = null )
+        protected BaseSpecification(Expression<Func<TEntity, bool>> criteria = null)
         {
             Crieteria = criteria;
         }
@@ -33,11 +33,23 @@ namespace E_commerce.Application.Specification
 
         #region OrderBy
         public Expression<Func<TEntity, object>> OrderBy { get; private set; }
-        public void AddOrderBy(Expression<Func<TEntity, object>> ? orderBy)
-        => OrderBy = orderBy; 
+        public void AddOrderBy(Expression<Func<TEntity, object>>? orderBy)
+        => OrderBy = orderBy;
         public Expression<Func<TEntity, object>> OrderByDesc { get; private set; }
         public void AddOrderByDesc(Expression<Func<TEntity, object>>? orderByDesc)
        => OrderBy = orderByDesc;
+        #endregion
+
+        #region Pagination
+        public int Take { get; private set; }
+        public int Skip { get; private set; }
+        public bool IsPaginated { get; private set; }
+        public void ApplyPagination(int pageSize, int pageIndex)
+        {
+            IsPaginated = true;
+            Take = pageSize;
+            Skip =(pageIndex - 1 ) * pageSize;
+        }
         #endregion
 
     }

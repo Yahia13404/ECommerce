@@ -34,10 +34,10 @@ namespace E_commerce.Application.Specification
                     AddOrderByDesc(p => p.Price);
                     break;
                 default:
-                    AddOrderBy(p => p.Name);
+                    AddOrderBy(p => p.Id);
                     break;
             }
-
+            ApplyPagination(queryParams.PageSize , queryParams.PageIndex ); 
 
         }
         public ProductSpecification(int id) : base(p => p.Id == id)

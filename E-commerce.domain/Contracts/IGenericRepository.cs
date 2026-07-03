@@ -18,6 +18,7 @@ namespace E_commerce.domain.Contracts
         Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken ct = default);
         Task<IReadOnlyList<TEntity>> GetAllWithSpecificationAsync(ISpecification<TEntity,TKey> specification  ,CancellationToken ct = default);
         Task<TEntity?> GetByIdWithSpecificationsAsync(ISpecification<TEntity, TKey> specification , CancellationToken ct = default);
+        Task<int> GetProductCountWithSpecificationAsync( ISpecification<TEntity, TKey> specification ,CancellationToken ct = default);
 
     }
 }

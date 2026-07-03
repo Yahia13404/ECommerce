@@ -51,5 +51,11 @@ namespace E_commerce.Infrastructure.Repository
             var Result = SpecificationEvaluator.CreateQuery<TEntity, Tkey>(dbContext.Set<TEntity>(), specification);
             return await Result.FirstOrDefaultAsync();
         }
+
+        public async Task<int> GetProductCountWithSpecificationAsync(ISpecification<TEntity, Tkey> specification, CancellationToken ct = default)
+        {
+            var Result = SpecificationEvaluator.CreateQuery<TEntity, Tkey>(dbContext.Set<TEntity>() , specification );
+            return await Result.CountAsync(ct);
+        }
     }
 }

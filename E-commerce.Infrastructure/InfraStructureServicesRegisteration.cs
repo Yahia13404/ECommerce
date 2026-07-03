@@ -5,6 +5,7 @@ using E_commerce.Infrastructure.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,7 +24,12 @@ namespace E_commerce.Infrastructure
             });
             services.AddKeyedScoped<IDataSeeder , CatalogDataSeeder> ("Catalog");
 
-            services.AddScoped<IUnitOfWork, UnitOfWork>(); 
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddSingleton<IConnectionMultiplexer>(opt =>
+            {
+                return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnection"));
+            }); 
+            services .AddScoped<IBasketRepository, BasketRepository>();
             return services;
         }
     }
