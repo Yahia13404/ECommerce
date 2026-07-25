@@ -28,11 +28,11 @@ namespace E_commerce.Infrastructure.Repository
             {
                 query = query.Where(specification.Crieteria);
             }
-            if (specification.OrderBy != null)
+            if (specification.OrderBy is not  null)
             {
                 query = query.OrderBy(specification.OrderBy);
             }
-            if (specification.OrderByDesc != null)
+            if (specification.OrderByDesc is not null)
             {
                 query = query.OrderByDescending(specification.OrderByDesc);
             }

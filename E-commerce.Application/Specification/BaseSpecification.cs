@@ -34,10 +34,11 @@ namespace E_commerce.Application.Specification
         #region OrderBy
         public Expression<Func<TEntity, object>> OrderBy { get; private set; }
         public void AddOrderBy(Expression<Func<TEntity, object>>? orderBy)
-        => OrderBy = orderBy;
+                 => OrderBy = orderBy;
         public Expression<Func<TEntity, object>> OrderByDesc { get; private set; }
         public void AddOrderByDesc(Expression<Func<TEntity, object>>? orderByDesc)
-       => OrderBy = orderByDesc;
+            => OrderByDesc = orderByDesc;
+      
         #endregion
 
         #region Pagination

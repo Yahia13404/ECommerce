@@ -33,8 +33,8 @@ namespace E_commerce.Application.Specification
                 case ProductSortingOptions.PriceDesc:
                     AddOrderByDesc(p => p.Price);
                     break;
-                default:
-                    AddOrderBy(p => p.Id);
+                _ :
+                    AddOrderBy(p => p.Name);
                     break;
             }
             ApplyPagination(queryParams.PageSize , queryParams.PageIndex ); 
