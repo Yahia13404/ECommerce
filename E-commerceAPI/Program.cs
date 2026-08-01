@@ -1,6 +1,7 @@
 
 using E_commerce.Application;
 using E_commerce.Application.Profiles;
+using E_commerce.Application.Services;
 using E_commerce.Infrastructure;
 using E_commerce.Infrastructure.Data;
 using E_commerceAPI.Extensions;
@@ -26,6 +27,8 @@ namespace E_commerceAPI
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
             builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
+            builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JWT"));
+
 
             var app = builder.Build();
             await app.MigrationAndSeedAsync(); 
@@ -40,7 +43,7 @@ namespace E_commerceAPI
                 RequestPath =  "/Files"
             });
             app.UseHttpsRedirection();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

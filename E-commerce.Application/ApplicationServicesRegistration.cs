@@ -2,6 +2,8 @@
 using E_commerce.Application.Profiles;
 using E_commerce.Application.Services;
 using E_commerce.domain.Contracts;
+using E_commerce.domain.Entities.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -20,6 +22,9 @@ namespace E_commerce.Application
             services.AddScoped<IBasketService, BasketService>();
             services.AddSingleton<ICacheServices , CacheServices>();
 
+            services.AddScoped<IIdentityServices, IdentityServices>();
+            services.AddScoped<IAuthenticationServices , AuthenticationServices>();
+            services.AddScoped<ITokenServices, TokenServices>();
             return services;
         }
     }

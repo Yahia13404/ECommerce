@@ -4,6 +4,7 @@ using E_commerce.Application.DTO_S.Products;
 using E_commerce.Application.Params;
 using E_commerce.Application.Services;
 using E_commerceAPI.Attributes;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,8 +13,9 @@ namespace E_commerceAPI.Controllers
     [Route("api/[controller]")]
     [ApiController]
     public class ProductController(IProductServices productServices) : ApiBaseController
-    {
+    {    
         [HttpGet]
+        [Authorize]
         [RedisCache(5000000)]
         public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
         {   
