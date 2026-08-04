@@ -1,4 +1,5 @@
-﻿using E_commerce.domain.Entities.Products;
+﻿using E_commerce.domain.Entities.Orders;
+using E_commerce.domain.Entities.Products;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,9 @@ namespace E_commerce.Infrastructure.Data
         public DbSet<Product> Products { get; set; }
         public DbSet<ProductsBrand> ProductsBrand { get; set; }
         public DbSet<ProductsType> ProductsType { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderItem> OrderItems { get; set; }
+        public DbSet<DeliveryMethod> DeliveryMethods { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

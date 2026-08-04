@@ -1,4 +1,5 @@
 ﻿using E_commerce.domain.Contracts;
+using E_commerce.domain.Entities.Orders;
 using E_commerce.domain.Entities.Products;
 using E_commerce.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -27,6 +28,8 @@ namespace E_commerce.Infrastructure.Seeding
                 await SeedIfEmptyAsync<ProductsBrand>(SeedPath, "brands.json", ct);
                 await SeedIfEmptyAsync<ProductsType>(SeedPath, "types.json", ct);
                 await SeedIfEmptyAsync<Product>(SeedPath, "products.json", ct);
+                await SeedIfEmptyAsync<DeliveryMethod>(SeedPath, "delivery.json", ct);
+
             }
             catch (Exception ex) 
             {
