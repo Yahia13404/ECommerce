@@ -4,6 +4,7 @@ using E_commerce.Application.Profiles;
 using E_commerce.Application.Services;
 using E_commerce.Infrastructure;
 using E_commerce.Infrastructure.Data;
+using E_commerce.Infrastructure.Payment;
 using E_commerceAPI.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
@@ -28,6 +29,8 @@ namespace E_commerceAPI
             builder.Services.AddOpenApi();
             builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
             builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JWT"));
+            builder.Services.Configure<PaymentGatewaySettings>(builder.Configuration.GetSection("Stripe"));
+
 
 
             var app = builder.Build();

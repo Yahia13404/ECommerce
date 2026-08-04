@@ -20,7 +20,8 @@ namespace E_commerce.domain.Entities.Orders
         public int DeliveryMethodId { get; set; }
 
         public OrderStatus Status { get; set; } = OrderStatus.Pending;
-    
+        public string? PaymentIntentId { get; set; }
+
         public Decimal SubTotal { get; set; }
 
         public Decimal GetTotal()

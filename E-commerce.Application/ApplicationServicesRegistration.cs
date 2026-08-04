@@ -26,6 +26,8 @@ namespace E_commerce.Application
             services.AddScoped<IAuthenticationServices , AuthenticationServices>();
             services.AddScoped<ITokenServices, TokenServices>();
             services.AddScoped<IOrderServices, OrderServices>();
+            services.AddScoped<IPaymentServices, PaymentServices>();
+
             return services;
         }
     }

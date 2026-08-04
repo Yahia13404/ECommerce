@@ -1,6 +1,8 @@
-﻿using E_commerce.domain.Contracts;
+﻿using E_commerce.Application.Contracts;
+using E_commerce.domain.Contracts;
 using E_commerce.domain.Entities.Identity;
 using E_commerce.Infrastructure.Data;
+using E_commerce.Infrastructure.Payment;
 using E_commerce.Infrastructure.Repository;
 using E_commerce.Infrastructure.Seeding;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -62,6 +64,8 @@ namespace E_commerce.Infrastructure
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration.GetSection("JWT")["SecretKey"])),
                 };  
             });
+
+            services.AddScoped<IPaymentGateway, StripePaymentGateway>();
             return services;
         }
     }

@@ -81,8 +81,10 @@ namespace E_commerce.Application.Services
                 DeliveryMethod = deliveryMethod,
                 DeliveryMethodId = deliveryMethod.Id,
                 Items = OrderItems,
-                SubTotal = subtotal
+                SubTotal = subtotal,
+                PaymentIntentId = basket.PaymentIntentId
             };
+
 
             unitOfWork.GetRepository<Order, Guid>().Add(order);
             var result = await unitOfWork.SavaChangesAsync(ct);
